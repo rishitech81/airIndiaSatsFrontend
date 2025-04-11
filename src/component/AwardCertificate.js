@@ -4,6 +4,7 @@ import { GetAwards, URL } from '../utils/ApiConnection'
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { NavLink } from 'react-router-dom';
+import { _url } from '../utils/Constants';
 gsap.registerPlugin(ScrollTrigger);
 
 const AwardCertificate = ({data}) => {
@@ -15,7 +16,6 @@ const AwardCertificate = ({data}) => {
     const itemsRef = useRef([]);
     const containerRef = useRef(null);
 
-      let _url = ""
 
         useEffect(()=>{
             getHomeBannerApi()

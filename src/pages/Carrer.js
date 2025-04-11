@@ -10,6 +10,7 @@ import Modal from 'react-bootstrap/Modal';
 import { toast } from 'react-toastify'
 import FormDataApi from '../utils/FormDataApi'
 import Loader from '../utils/Loader'
+import { _url } from '../utils/Constants'
 
 const Carrer = () => {
 
@@ -45,7 +46,7 @@ const [isChecked1, setIsChecked1] = useState(false);
 const [selectedOption, setSelectedOption] = useState("experince");
    const [loading, setloading] = useState(false)
 
- let _url = ""
+
 
 const handleCheckboxChange = (event) => {
   setIsChecked(event.target.checked);

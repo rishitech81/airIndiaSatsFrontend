@@ -7,6 +7,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
 import { GetEvent, GetStory, URL } from '../utils/ApiConnection';
+import { _url } from '../utils/Constants';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,7 +23,7 @@ const ProgressEvent = ({progress,event, data}) => {
   const boxRef11 = useRef(null);
   const boxRef22 = useRef(null);
   const boxRefimg = useRef(null);
-    let _url = ""
+
 
     var settings = {
         dots: false,

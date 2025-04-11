@@ -4,13 +4,18 @@ import { IMAGE } from '../utils/Theme'
 import logo from '../assets/images/logo.png'
 import { useDispatch, useSelector } from 'react-redux'
 import { sidebarAction } from '../redux/SidebarSlice'
+import { _url } from '../utils/Constants'
+import { GetsiteInfo } from '../utils/ApiConnection'
 
 const Header = () => {
 
     const [isToggle, setisToggle] = useState(false)
     const [isScrolled, setIsScrolled] = useState(false);
+    const [customMenu, setcustomMenu] = useState([]);
 
     useEffect(() => {
+        getApi()
+
         const handleScroll = () => {
           if (window.scrollY > 50) {
             setIsScrolled(true); // Header becomes fixed when scrolled 50px
@@ -21,15 +26,24 @@ const Header = () => {
     
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll); // Cleanup listener
+    
+        
       }, []);
 
-      let _url = ""
+        const getApi = async () =>{
+          
+                   let responsedata =  await GetsiteInfo()
+                   if(responsedata){
+                    setcustomMenu(responsedata?.custom_menus )
+                   
+                   }
+           }
+
 
       const dispatch = useDispatch()
       const sidebarShow = useSelector((state) => state.SidebarSlice.isSidebarshow)
       var width = window.innerWidth < 768;
 
-      console.log(process.env.IS_PRODUCTION);
 
 
   return (
@@ -49,7 +63,7 @@ const Header = () => {
                                 <NavLink to={`${_url}/about-us`} className={({ isActive }) => (isActive ? "active" : undefined)} >About Us</NavLink>  
                             </li>
                             <li onClick={()=> dispatch(sidebarAction(false)) }>
-                            <NavLink to={`${_url}/why-air-india`} className={({ isActive }) => (isActive ? "active" : undefined)} >Why ANTCPL</NavLink>  
+                            <NavLink to={`${_url}/why-air-india`} className={({ isActive }) => (isActive ? "active" : undefined)} >Why ANCPTL</NavLink>  
                             </li>
                         </ul>
                     
@@ -95,6 +109,15 @@ const Header = () => {
                             <li onClick={()=> dispatch(sidebarAction(false)) }>
                             <NavLink to={`${_url}/privacy-policy`} className={({ isActive }) => (isActive ? "active" : undefined)} >Terms & Policy</NavLink>  
                             </li>
+                            {customMenu?.map((menu, i)=>{
+                                return (
+                                    <li onClick={()=> dispatch(sidebarAction(false)) }>
+                                     <NavLink to={`${_url}/cms-details/${menu?.page}`} className={({ isActive }) => (isActive ? "active" : undefined)} >{menu?.
+menu_name
+}</NavLink>  
+                            </li> 
+                                )
+                            })}
                         </ul>
                     
                     </span>  

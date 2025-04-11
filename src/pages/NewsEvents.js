@@ -4,6 +4,7 @@ import { IMAGE } from '../utils/Theme'
 import { NavLink } from 'react-router-dom';
 import { GetMediaAwards, GetMediaAwardsList, GetMediaevents, GetMediaeventsList, URL } from '../utils/ApiConnection';
 import Loader from '../utils/Loader';
+import { _url } from '../utils/Constants';
 
 const NewsEvents = () => {
 
@@ -12,7 +13,7 @@ const NewsEvents = () => {
   const [client, setclient] = useState([])
        const [loading, setloading] = useState(false)
 
-   let _url = ""
+
 
    useEffect(()=>{
     window.scrollTo(0, 0);

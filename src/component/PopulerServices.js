@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { IMAGE } from "../utils/Theme";
 import { GetServices, URL } from '../utils/ApiConnection';
+import { _url } from '../utils/Constants';
 gsap.registerPlugin(ScrollTrigger);
 
 const PopulerServices = () => {
@@ -124,8 +125,8 @@ const PopulerServices = () => {
                  return (
                 <div className={tabs?.uuid == item?.uuid ? 'right-element active' : 'right-element'}>
                     <h3>{item?.service_name}</h3>
-                    <p>{item?.description}</p>
-                        {/* <NavLink to="/">Learn More  <img src={IMAGE.Arrow_one} /></NavLink> */}
+                    <p>{item?.short_description}</p>
+                     <NavLink to={`${_url}/service-details/${item?.slug_name}`}>Learn More  <img src={IMAGE.Arrow_one} /></NavLink>
                 </div>
               )
             })}

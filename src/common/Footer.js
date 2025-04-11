@@ -3,6 +3,7 @@ import { IMAGE } from '../utils/Theme'
 import { NavLink } from 'react-router-dom'
 import { GetsiteInfo } from '../utils/ApiConnection'
 import { GoogleMap, LoadScript, Marker } from '@react-google-maps/api';
+import { _url } from '../utils/Constants';
 
 
 const Footer = () => {
@@ -136,7 +137,6 @@ const Footer = () => {
         });
       };
 
-       let _url = ""
   
     
   return (

@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { IMAGE } from "../utils/Theme";
 import { URL } from '../utils/ApiConnection';
+import { _url } from '../utils/Constants';
 gsap.registerPlugin(ScrollTrigger);
 
 
@@ -18,7 +19,7 @@ const JoinVenture = ({data}) => {
   const boxRef3 = useRef(null);
   const boxRef4 = useRef(null);
   const boxRefTxt = useRef(null);
-  let _url = ""
+
   
     let mm = gsap.matchMedia();
 

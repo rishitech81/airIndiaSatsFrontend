@@ -1,14 +1,39 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Accordion from 'react-bootstrap/Accordion';
+import { GetFaqCategoryList, GetFaqList } from '../utils/ApiConnection';
 
 const Faq = ({leftSide, item}) => {
+  const [info, setinfo] = useState("")
+
+       const getApi = async () => {
+     
+          
+            let response = await GetFaqCategoryList()
+         
+            if(response){
+             
+              let responseFaq = await GetFaqList(response?.results[0]?.slug_name)
+              
+              if(responseFaq){
+              
+                setinfo(responseFaq)
+            }
+          }
+            
+        
+            
+        }
+
+        useEffect(()=>{
+            getApi()
+        }, [])
 
 
 
   return (
     <div className='faq-sec'>
-        <h2>Any Question? We can help you.</h2>
-        <h5>Can’t find an answer? email with enquiry.airindiasats.com</h5>
+         <h2>{info?.about_text?.heading_txt}</h2>
+         <h5>{info?.about_text?.sub_heading_txt}</h5>
 
         <div className='row'>
           

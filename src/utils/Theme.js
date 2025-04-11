@@ -85,6 +85,9 @@ import light_red_img from '../assets/images/light-red-img.png'
 import gray_img from '../assets/images/gray-img.png'
 import pink_img from '../assets/images/pink-img.png'
 import loader from '../assets/images/loader.gif'
+import check_icon from '../assets/images/check_icon.png'
+import circle_check from '../assets/images/circle-check.png'
+import quote_left from '../assets/images/quote-left.png'
 
 
 
@@ -172,5 +175,8 @@ export  const IMAGE = {
     deep_red_img:deep_red_img,
     gray_img:gray_img,
     pink_img:pink_img,
-    loader:loader
+    loader:loader,
+    check_icon:check_icon,
+    circle_check:circle_check,
+    quote_left:quote_left
 }

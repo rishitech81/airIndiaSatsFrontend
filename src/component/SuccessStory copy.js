@@ -5,6 +5,7 @@ import { NavLink } from 'react-router-dom';
 import { IMAGE } from '../utils/Theme';
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { _url } from '../utils/Constants';
 gsap.registerPlugin(ScrollTrigger);
 
 const SuccessStory = ({data}) => {
@@ -16,7 +17,7 @@ const SuccessStory = ({data}) => {
 
     const scrollRef = useRef(null);
     const scrollRef1 = useRef(null);
-        let _url = ""
+  
     
             useEffect(()=>{
                 getHomeBannerApi()

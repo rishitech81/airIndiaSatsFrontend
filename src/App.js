@@ -26,12 +26,10 @@ import CarrerDetails from "./pages/CarrerDetails";
 import SuccessstoryDetails from "./pages/SuccessstoryDetails";
 import { GoogleMap, LoadScript, Marker } from '@react-google-maps/api';
 import ServiceDetails from "./pages/ServiceDetails";
+import { _url } from "./utils/Constants";
 
 function App() {
    const [info, setinfo] = useState("")
-
-  // let _url = "/dev"
-  let _url = ""
 
   
 
@@ -50,7 +48,7 @@ function App() {
             <Route path={`${_url}/why-air-india`} element={<WhyAirIndia />} />
             <Route path={`${_url}/career`} element={<Carrer />} />
             <Route path={`${_url}/tenders`} element={<Tenders />} />
-            <Route path={`${_url}/curriesService`} element={<CurrierService />} />
+            {/* <Route path={`${_url}/curriesService`} element={<CurrierService />} /> */}
             <Route path={`${_url}/gallery`} element={<GalleryPage />} />
             <Route path={`${_url}/awards`} element={<AwardAccreditation />} />
             <Route path={`${_url}/news`} element={<NewsEvents />} />
@@ -63,6 +61,7 @@ function App() {
             <Route path={`${_url}/carrer-details/:id`} element={<CarrerDetails />} />
             <Route path={`${_url}/successstory-details/:id`} element={<SuccessstoryDetails />} />
             <Route path={`${_url}/service-details/:id`} element={<ServiceDetails />} />
+            <Route path={`${_url}/cms-details/:id`} element={<CurrierService />} />
             <Route path="*" element={<Index />} />
             
              {/* <Route path="" element={<Index />} />

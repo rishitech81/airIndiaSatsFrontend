@@ -7,6 +7,7 @@ import Faq from '../component/Faq'
 import CommonTop from '../component/CommonTop'
 import InnerMid from '../component/InnerMid'
 import Loader from '../utils/Loader'
+import { _url } from '../utils/Constants'
 
 
 const SuccessStory = () => {
@@ -14,7 +15,7 @@ const SuccessStory = () => {
     const [serviceList, setserviceList] = useState([])
         const [faqList, setfaqList] = useState([])
           const [loading, setloading] = useState(false)
-           let _url = ""
+
 
     useEffect(() => {
         window.scrollTo(0, 0);

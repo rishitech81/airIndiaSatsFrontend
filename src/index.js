@@ -6,7 +6,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
-import { GoogleMap, LoadScript, Marker } from '@react-google-maps/api';
+
 import { Provider } from 'react-redux'
 import { store } from './redux/store';
 

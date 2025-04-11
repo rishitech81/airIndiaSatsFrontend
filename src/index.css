@@ -3429,7 +3429,7 @@ ul.opening-list {
   flex: 1;
 }
 .currier-excelence-gallery-left-box1 {
-  height: 470px;
+  height: 516px;
   border-radius: 10px;
   background: #D9D9D9;
 }
@@ -6103,5 +6103,24 @@ h5.captionText {
   bottom: 0;
   background: #DA0E29;
   width: 5px;
+}
+.currier-excelence-gallery-left-box1 img {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+}
+.currier-excelence-gallery-right-box1 img {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+}
+.currier-excelence-gallery-right-box2 img {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+}
+.currior-layout img {
+  width: 100%;
+  height: 100%;
 }
 /*================= Responsive End ================*/

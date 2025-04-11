@@ -5,6 +5,7 @@ import { IMAGE } from '../utils/Theme';
 import Slider from "react-slick";
 import { NavLink } from 'react-router-dom';
 import { GetLanding, URL } from '../utils/ApiConnection';
+import { _url } from '../utils/Constants';
 
 
 
@@ -58,7 +59,7 @@ const Banner = () => {
 
       };
 
-          let _url = ""
+
 
      
   return (
@@ -96,7 +97,13 @@ const Banner = () => {
 
         <ul className='sliderDots'>
           {Slider?.map((item, i)=>{
-            return <li key={i} className={i == currentIndex ? 'active' : null}></li>
+            return <li key={i} className={i == currentIndex ? 'active' : null} onClick={()=>{
+              setCurrentIndex((prevIndex) => 
+                prevIndex === Slider?.length - 1 ? 0 : prevIndex + 1
+              )
+            }
+            }
+             ></li>
           })}
          
           </ul> 

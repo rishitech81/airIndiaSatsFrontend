@@ -4,6 +4,7 @@ import { IMAGE } from '../utils/Theme'
 import { NavLink } from 'react-router-dom';
 import { GetMediaAwards, GetMediaAwardsList, URL } from '../utils/ApiConnection';
 import Loader from '../utils/Loader';
+import { _url } from '../utils/Constants';
 
 const AwardAccreditation = () => {
 
@@ -34,7 +35,7 @@ const AwardAccreditation = () => {
                 
               }
 
-  let _url = ""
+
 
 
 

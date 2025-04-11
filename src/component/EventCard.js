@@ -2,10 +2,11 @@ import React from 'react'
 import { IMAGE } from '../utils/Theme'
 import { NavLink } from 'react-router-dom'
 import { URL } from '../utils/ApiConnection'
+import { _url } from '../utils/Constants'
 
 const EventCard = ({item}) => {
 
- let _url = ""
+
 
 
   return (

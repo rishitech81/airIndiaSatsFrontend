@@ -6,6 +6,7 @@ import { IMAGE } from '../utils/Theme'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faStar } from '@fortawesome/free-solid-svg-icons'
 import { GetAboutClients, GetAboutReview, GetAddMoreAbout, URL } from '../utils/ApiConnection'
+import { _url } from '../utils/Constants'
 
 
 
@@ -16,7 +17,6 @@ const WhyAirIndia = () => {
   const [client, setclient] = useState([])
   const [review, setreview] = useState([])
 
-       let _url = ""
 
    useEffect(()=>{
     window.scrollTo(0, 0);

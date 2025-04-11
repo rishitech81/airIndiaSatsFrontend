@@ -2,17 +2,20 @@ import React, { useEffect, useState } from 'react'
 import InnnerBanner from '../component/InnnerBanner'
 import { IMAGE } from '../utils/Theme'
 import { NavLink, useParams } from 'react-router-dom'
-import { GetServiceDetails, GetServiceList, URL } from '../utils/ApiConnection'
+import { GetCMSDetails, GetServiceDetails, GetServiceList,GetFaqpagewiseList, URL } from '../utils/ApiConnection'
 import Faq from '../component/Faq'
+import { _url } from '../utils/Constants'
+import Loader from '../utils/Loader'
 
 
 const CurrierService = () => {
 
   let {id} = useParams()
 
-    let _url = ""
-
-    const [serviceList, setserviceList] = useState([])
+  const [info, setinfo] = useState("")
+  const [details, setdetails] = useState("")
+ const [loading, setloading] = useState(false)
+ const [faqList, setfaqList] = useState([])
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -21,18 +24,32 @@ const CurrierService = () => {
 
 
     const getApi = async () => {
+        setloading(true)
 
-        let responsedata = await GetServiceDetails(id)
+        let responsedata = await GetCMSDetails(id)
+    
+        setloading(false)
         if (responsedata) {
+            setdetails(responsedata)
            console.log("details", responsedata)
+           let responseFaq = await GetFaqpagewiseList(responsedata?.page_menu)
+           if(responseFaq){
+            setfaqList(responseFaq?.results)
         }
+        }
+       
     }
+
+
 
 
     return (
         <div className='innerpage'>
-            <InnnerBanner image={IMAGE.innerbanner} title="Courier Services" />
+              {loading && <Loader/>}
+            <InnnerBanner image={URL + details?.banner?.file_path} title={details?.banner?.banner_text} />
             <div className='commonLayout'>
+
+                {details?.block_a !== null &&
                 <div className='container'>
 
                     <div className='igniting-excellance '>
@@ -42,18 +59,20 @@ const CurrierService = () => {
                                     <div className=' currier-excelence-gallery-left'>
 
                                         <div className=' currier-excelence-gallery-left-box1'>
-
+                                            <img src={URL + details?.block_a?.file_rec} />
                                         </div>
                                         <div className=' currier-excelence-gallery-left-box2'>
                                             <img src={IMAGE.quote_left} className='quote_left' alt="" />
-                                            <p> Lorem ipsum dolor sit adipiscing elit </p>
+                                            <p> {details?.block_a?.short_quotes} </p>
                                         </div>
 
                                     </div>
                                     <div className=' currier-excelence-gallery-right'>
                                         <div className=' currier-excelence-gallery-right-box1'>
+                                        <img src={URL + details?.block_a?.file_sqa_up} />
                                         </div>
                                         <div className=' currier-excelence-gallery-right-box2'>
+                                        <img src={URL + details?.block_a?.file_sqa_dn} />
                                         </div>
                                     </div>
 
@@ -61,19 +80,17 @@ const CurrierService = () => {
                             </div>
                             <div className='col-lg-6'>
                                 <div className='igniting-excellance-left common-content currier-cntnt'>
-                                    <h5>Tailored COurier Strategies</h5>
-                                    <h3>Discover our proven strategies designed to
-                                        Help you mange your couriers </h3>
-                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-                                        incididunt ut labore et dolore magna aliqua.
-                                        Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
-                                        dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-                                        proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                                    <h5>{details?.block_a?.caption_text}</h5>
+                                    <h3>{details?.block_a?.title} </h3>
+                                    <p>{details?.block_a?.description}</p>
 
                                     <div className='best-choice-agency'>
                                         <ul>
-                                            <li><img src={IMAGE.check_circle} alt="" />Best Choicing Agency</li>
-                                            <li><img src={IMAGE.check_circle} alt="" />More Than Security Services</li>
+                                            {details?.block_a?.feature_list?.map((item, i)=>{
+                                                return  <li><img src={IMAGE.circle_check} alt="" />{item?.title}</li>
+                                            })
+                                            }
+                                           
                                         </ul>
 
                                     </div>
@@ -90,101 +107,77 @@ const CurrierService = () => {
                     </div>
 
                 </div>
+}
 
+{details?.block_b !== null &&
                 <div className='currior-layout'>
-
+   <img src={URL + details?.block_b?.strip_file} />
                 </div>
-
-
+}
+{details?.block_c !== null &&
                 <div className='container'>
                     <div className='career-choice-cntnt'>
                         <div className='career-choice-cntnt-left'>
 
-                            <h6>Why We're Your Courier Choice</h6>
-                            <h2>Find out what makes us the ideal partner</h2>
+                            <h6>{details?.block_c?.caption_text}</h6>
+                            <h2>{details?.block_c?.title}</h2>
                         </div>
                         <div className='career-choice-cntnt-right'>
 
-                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-                                tempor incididunt ut labore et dolore magna aliqua.</p>
+                            <p>{details?.block_c?.description}</p>
                         </div>
                     </div>
 
                     <div className='gurantee-card-all'>
                         <div className='row'>
-                            <div className='col-lg-4 col-md-6 col-sm-6 col-12'>
-                                <div className='gurantee-card border-right'>
-                                    <h5>99% Guarantee</h5>
-                                    <p>#AISATSDEL is honoured to receive the Best Station award at the Pride of
-                                        Ground Handling Awards ceremony held on Nov 28, 2023 in</p>
-                                </div>
-                            </div>
-                            <div className='col-lg-4 col-md-6 col-sm-6 col-12'>
-                                <div className='gurantee-card border-right'>
-                                    <h5>24hr Support</h5>
-                                    <p>#AISATSDEL is honoured to receive the Best Station award at the Pride of
-                                        Ground Handling Awards ceremony held on Nov 28, 2023 in</p>
-                                </div>
-                            </div>
-                            <div className='col-lg-4 col-md-6 col-sm-6 col-12'>
-                                <div className='gurantee-card'>
-                                    <h5>Real-Time Tracking</h5>
-                                    <p>#AISATSDEL is honoured to receive the Best Station award at the Pride of
-                                        Ground Handling Awards ceremony held on Nov 28, 2023 in</p>
-                                </div>
-                            </div>
-                            <div className='col-lg-4 col-md-6 col-sm-6 col-12'>
-                                <div className='gurantee-card border-right'>
-                                    <h5>99% Guarantee</h5>
-                                    <p>#AISATSDEL is honoured to receive the Best Station award at the Pride of
-                                        Ground Handling Awards ceremony held on Nov 28, 2023 in</p>
-                                </div>
-                            </div>
-                            <div className='col-lg-4 col-md-6 col-sm-6 col-12'>
-                                <div className='gurantee-card border-right'>
-                                    <h5>99% Guarantee</h5>
-                                    <p>#AISATSDEL is honoured to receive the Best Station award at the Pride of
-                                        Ground Handling Awards ceremony held on Nov 28, 2023 in</p>
-                                </div>
-                            </div>
-                            <div className='col-lg-4 col-md-6 col-sm-6 col-12'>
-                                <div className='gurantee-card'>
-                                    <h5>99% Guarantee</h5>
-                                    <p>#AISATSDEL is honoured to receive the Best Station award at the Pride of
-                                        Ground Handling Awards ceremony held on Nov 28, 2023 in</p>
-                                </div>
-                            </div>
+                            {
+                                details?.block_c?.feature_list?.map((item, i)=>{
+                                    return (
+                                        <div className='col-lg-4 col-md-6 col-sm-6 col-12' key={i}>
+                                        <div className='gurantee-card border-right'>
+                                            <h5>{item?.title}</h5>
+                                            <p>{item?.description}</p>
+                                        </div>
+                                    </div>
+                                    )
+                                })
+                            }
+                      
                         </div>
                     </div>
 
                 </div>
+
+}
+{details?.block_d !== null &&
+
                 <div className='cyber-threats'>
                     <div className='row align-items-center'>
                         <div className='col-lg-6'>
                             <div className='cyber-threats-right'>
-
+                            <img src={URL + details?.block_d?.file_path}  className="w-100 h-100"/>
                             </div>
                         </div>
                         <div className='col-lg-6'>
                             <div className='igniting-excellance-left common-content currier-cntnt cyber-threatsleft'>
-                                <h5>Proactive Threat Intelligence</h5>
-                                <h3>Stay ahead of cyber threats with our advanced threat intelligence services</h3>
-                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua..</p>
+                                <h5>{details?.block_d?.caption_text}</h5>
+                                <h3>{details?.block_d?.title}</h3>
+                                <p>{details?.block_d?.description}</p>
 
                                 <div className='cyber-threats-list'>
                                     <ul>
-                                        <li>
-                                            <h5>Realtime Protection</h5>
-                                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
-                                        </li>
-                                        <li className="list-active">
-                                            <h5>Realtime Protection</h5>
-                                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
-                                        </li>
-                                        <li>
-                                            <h5>Realtime Protection</h5>
-                                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
-                                        </li>
+                                        {
+                                            details?.block_d?.feature_list?.map((item, i)=>{
+                                                var _even = i % 2
+                                                return (
+                                                    <li key={i} className={_even !== 0 ? 'list-active' : ''}>
+                                                    <h5>{item?.title}</h5>
+                                                    <p>{item?.description}</p>
+                                                </li>
+                                                )
+                                            })
+                                        }
+                                      
                                     </ul>
 
 
@@ -195,7 +188,8 @@ const CurrierService = () => {
                     </div>
                 </div>
 
-
+}
+{details?.block_e !== null &&
 
                 <div className='join-venture raise-elevetor career-venture'>
                     <div className='join-circle'  ></div>
@@ -206,8 +200,8 @@ const CurrierService = () => {
                             <div className='col-lg-12'>
                                 <div className='elevetor-content'>
 
-                                    <h2>Our Courier Process</h2>
-                                    <p>We believe that great design starts with collaboration. Every project we take on follows a process that ensures your goals are met and your brand shines. Here’s how we turn your vision into reality.</p>
+                                    <h2>{details?.block_e?.title}</h2>
+                                    <p>{details?.block_e?.description}</p>
 
                                 </div>
 
@@ -215,90 +209,26 @@ const CurrierService = () => {
                                 <div className='career-process'>
 
                                     <div className='row'>
-                                        <div className='col-lg-6'>
-                                            <div className='career-process-card'>
-
-                                                <div className='career-process-left'>
-                                                    <h3>01</h3>
-
+                                        {details?.block_e?.feature_list?.map((item, i)=>{
+                                            return (
+                                                <div className='col-lg-6' key={i}>
+                                                <div className='career-process-card'>
+    
+                                                    <div className='career-process-left'>
+                                                        <h3>0{i + 1}</h3>
+    
+                                                    </div>
+                                                    <div className='career-process-cntnt'>
+                                                        <h6>{item?.title}</h6>
+                                                        <p>{item?.description}</p>
+                                                    </div>
                                                 </div>
-                                                <div className='career-process-cntnt'>
-                                                    <h6>24hr Support</h6>
-                                                    <p>#AISATSDEL is honoured to receive the Best Station award at the Pride of Ground Handling Awards ceremony held on Nov 28, 2023 in</p>
-                                                </div>
+    
                                             </div>
-
-                                        </div>
-                                        <div className='col-lg-6'>
-                                            <div className='career-process-card'>
-
-                                                <div className='career-process-left'>
-                                                    <h3>02</h3>
-
-                                                </div>
-                                                <div className='career-process-cntnt'>
-                                                    <h6>24hr Support</h6>
-                                                    <p>#AISATSDEL is honoured to receive the Best Station award at the Pride of Ground Handling Awards ceremony held on Nov 28, 2023 in</p>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                        <div className='col-lg-6'>
-                                            <div className='career-process-card'>
-
-                                                <div className='career-process-left'>
-                                                    <h3>03</h3>
-
-                                                </div>
-                                                <div className='career-process-cntnt'>
-                                                    <h6>24hr Support</h6>
-                                                    <p>#AISATSDEL is honoured to receive the Best Station award at the Pride of Ground Handling Awards ceremony held on Nov 28, 2023 in</p>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                        <div className='col-lg-6'>
-                                            <div className='career-process-card'>
-
-                                                <div className='career-process-left'>
-                                                    <h3>04</h3>
-
-                                                </div>
-                                                <div className='career-process-cntnt'>
-                                                    <h6>24hr Support</h6>
-                                                    <p>#AISATSDEL is honoured to receive the Best Station award at the Pride of Ground Handling Awards ceremony held on Nov 28, 2023 in</p>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                        <div className='col-lg-6 '>
-                                            <div className='career-process-card brdr-none'>
-
-                                                <div className='career-process-left'>
-                                                    <h3>05</h3>
-
-                                                </div>
-                                                <div className='career-process-cntnt'>
-                                                    <h6>24hr Support</h6>
-                                                    <p>#AISATSDEL is honoured to receive the Best Station award at the Pride of Ground Handling Awards ceremony held on Nov 28, 2023 in</p>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                        <div className='col-lg-6'>
-                                            <div className='career-process-card brdr-none'>
-
-                                                <div className='career-process-left'>
-                                                    <h3>06</h3>
-
-                                                </div>
-                                                <div className='career-process-cntnt'>
-                                                    <h6>24hr Support</h6>
-                                                    <p>#AISATSDEL is honoured to receive the Best Station award at the Pride of Ground Handling Awards ceremony held on Nov 28, 2023 in</p>
-                                                </div>
-                                            </div>
-
-                                        </div>
+                                            )
+                                        })}
+                                       
+                                    
                                     </div>
                                 </div>
 
@@ -307,16 +237,17 @@ const CurrierService = () => {
                     </div>
                 </div>
 
+}
 
 
 
-
+{faqList?.length > 0 && 
 
                 <div className='container'>
-                    <Faq></Faq>
+                    <Faq leftSide="no" item={faqList}></Faq>
                 </div>
 
-
+}
             </div>
         </div>
     )

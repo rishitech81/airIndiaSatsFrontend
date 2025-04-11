@@ -535,6 +535,17 @@ export const GetServiceDetails = async (body) =>{
     } catch(error){}
 }
 
+export const GetCMSDetails = async (body) =>{
+
+    try{
+
+        let response = await axios.get(`${_URL}page/${body}`, {headers})
+
+        return response?.data
+
+    } catch(error){}
+}
+
 
 
 

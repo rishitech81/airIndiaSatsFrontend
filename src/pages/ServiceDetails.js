@@ -6,6 +6,8 @@ import { IMAGE } from '../utils/Theme'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faStar } from '@fortawesome/free-solid-svg-icons'
 import { GetAddMoreAbout, GetServiceDetails, GetservicesInfo, URL } from '../utils/ApiConnection'
+import { _url } from '../utils/Constants'
+import Loader from '../utils/Loader'
 
 
 
@@ -14,9 +16,8 @@ const ServiceDetails = () => {
 
   const [info, setinfo] = useState("")
   const [details, setdetails] = useState("")
+ const [loading, setloading] = useState(false)
 
-
-       let _url = ""
        let {id} = useParams()
 
    useEffect(()=>{
@@ -26,9 +27,11 @@ const ServiceDetails = () => {
   
   
               const getApi = async () =>{
+                setloading(true)
                 
                        let response = await GetservicesInfo()
               let responsedata = await GetServiceDetails(id)
+              setloading(false)
                       if (responsedata) {
                         setdetails(responsedata)
                         console.log("details", responsedata)
@@ -55,6 +58,7 @@ const ServiceDetails = () => {
 
   return (
     <div className='innerpage'>
+          {loading && <Loader/>}
       <InnnerBanner image={URL +  info?.banner?.file_path} title={details?.service_name} />
       <div className='about-info'>
 

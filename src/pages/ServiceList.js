@@ -7,6 +7,7 @@ import Faq from '../component/Faq'
 import CommonTop from '../component/CommonTop'
 import InnerMid from '../component/InnerMid'
 import Loader from '../utils/Loader'
+import { _url } from '../utils/Constants'
 
 
 const ServiceList = () => {
@@ -72,7 +73,7 @@ const ServiceList = () => {
                     </div>
                     <div className='col-lg-2 col-md-1 col-sm-2 col-2'>
                         <div className='services-list-info text-end'>
-                            <NavLink to={`/service-details/${item?.slug_name}`}><img src={IMAGE.arrowIcon} /></NavLink>
+                            <NavLink to={`${_url}/service-details/${item?.slug_name}`}><img src={IMAGE.arrowIcon} /></NavLink>
                         </div>
                     </div>
                 </div>
