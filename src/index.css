@@ -566,7 +566,7 @@ img.location-image.active {
 .populer-services {
   padding: 25px 0 0;
   /* height: 100vh; */
-  min-height: 100vh;
+  /* min-height: 100vh; */
   position: relative;
   overflow: hidden;
 }
@@ -814,7 +814,7 @@ img.bg-image {
 .awards-certificate {
   background: #202020;
   padding: 60px 0;
-  height: 100vh;
+  /* height: 100vh; */
   position: relative;
   overflow: hidden;
 }
