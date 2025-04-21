@@ -1,1 +1,1 @@
-export const _url = ''//'/dev'
+export const _url = process.env.REACT_APP_BASE//'/dev'

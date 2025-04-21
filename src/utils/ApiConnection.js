@@ -3,9 +3,10 @@ import axios from "axios";
 // "homepage": "https://airindiasats.shyamfuture.in/dev/",
 
 
-var _URL = 'https://api-airindiasats.shyamfuture.in/api/v1/'
+// var _URL = 'https://api-airindiasats.shyamfuture.in/api/v1/'
+console.log(process.env.REACT_APP_BE_URL);
 
-// var _URL = 'https://api-airindiasats.shyamfuture.in/dev/api/v1/'
+const _URL = process.env.REACT_APP_BE_URL// 'https://api-airindiasats.shyamfuture.in/dev/api/v1/'
 
 
 export const URL = _URL//'https://api-airindiasats.shyamfuture.in/dev/api/v1/'
