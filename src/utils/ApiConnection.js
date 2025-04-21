@@ -3,12 +3,12 @@ import axios from "axios";
 // "homepage": "https://airindiasats.shyamfuture.in/dev/",
 
 
-//var _URL = 'https://api-airindiasats.shyamfuture.in/api/v1/'
+var _URL = 'https://api-airindiasats.shyamfuture.in/api/v1/'
 
-var _URL = 'https://api-airindiasats.shyamfuture.in/dev/api/v1/'
+// var _URL = 'https://api-airindiasats.shyamfuture.in/dev/api/v1/'
 
 
-export const URL = 'https://api-airindiasats.shyamfuture.in/dev/api/v1/'
+export const URL = _URL//'https://api-airindiasats.shyamfuture.in/dev/api/v1/'
 
 
 let  headers= { 

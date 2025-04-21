@@ -255,7 +255,7 @@ ul.slick-dots {
 
 ul.sliderDots {
   position: absolute;
-  bottom:130px;
+  bottom:100px;
   left: 0;
   right: 0;
   display: flex;
@@ -564,8 +564,9 @@ img.location-image.active {
   transition: .5s ease-in-out;
 }
 .populer-services {
-  padding: 25px 0;
-  height: 100vh;
+  padding: 25px 0 0;
+  /* height: 100vh; */
+  min-height: 100vh;
   position: relative;
   overflow: hidden;
 }
@@ -1369,8 +1370,8 @@ img.radial.active{
   font-size: 24px;
 }
 .home-contact {
-  height: 100vh;
-  padding: 30px 0 40px 0;
+  min-height: 100vh;
+  padding: 30px 0 80px 0;
   position: relative;
 }
 img.radial-one {
@@ -1596,6 +1597,9 @@ padding: 50px 0;
 }
 .nav-menu ul li a:hover ul{
   display: block;
+}
+.nav-menu > ul > li:last-child{
+  padding: 0 0 0 10px;
 }
 .menu_icon {
   display: none;
@@ -4128,8 +4132,20 @@ section.panels.testimonial-sec {
 }
 
 @media screen and (min-device-width: 320px) and (max-device-width: 991px) { 
+  .big-circle{
+    height: calc(53vh - 70px);
+  }
+  .small-circle{
+    height: calc(59vh - 200px);
+  }
+  .solution-list{
+    width: 100%;
+  }
+  .slider-animate{
+    padding: 0 15px;
+  }
   .slider-animate h1 {
-    font-size: 24px;
+    font-size: 32px;
 }
 .slider-animate h3 {
   font-size: 18px;
@@ -4157,18 +4173,25 @@ img.road-image {
   position: relative;
   top: 0%;
   opacity: 1;
+  padding: 0 15px;
 }
 .about-content-bottom {
   position: relative;
   opacity: 1;
+  padding-left: 15px;
+  padding-right: 15px;
 }
 .transport-solution {
   height: auto;
 }
 .populer-services {
   padding: 40px 0;
-  height: auto;
+  min-height: auto;
 }
+.right-info h3{
+  width: 100%;
+}
+
 .inner-container {
   flex-direction: column;
 }
@@ -4183,7 +4206,13 @@ img.road-image {
 }
 .awards-certificate {
   height: auto;
+  padding: 40px 0 10px;
 }
+.nav-menu > ul a{
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
 img.bg-image {
   width: 100%;
 }
@@ -4249,8 +4278,11 @@ img.bg-image {
 }
 .join-venture {
   background: #202020 !important;
-  padding: 80px 0;
+  padding: 40px 0 20px;
   height: auto;
+}
+.carrer-opor{
+  gap: 0;
 }
 .aisats-info ul {
   border-top: none;
@@ -4302,7 +4334,7 @@ display: none;
   margin: 5px 0 0 0;
 }
 .home-contact {
-  height: auto;
+  min-height: auto;
   padding: 40px 0;
   position: relative;
 }
@@ -4516,7 +4548,7 @@ section.panels.testimonial-sec {
 
 }
 .nav-menu ul li ul li a {
-  padding: 5px 0;
+  padding: 5px 15px;
 }
 .innerBanner {
   height: 40vh;
@@ -4529,9 +4561,17 @@ section.panels.testimonial-sec {
   transition: .3s ease-in-out;
   transform: inherit !important;
 }
+.our-progress{
+  padding: 40px 0;
+}
+
 }
 
 @media screen and (min-device-width: 992px) and (max-device-width: 1199px) { 
+  .nav-menu > ul a{
+  padding-left: 16px;
+  padding-right: 16px;
+  }
   .slider-animate h1 {
     font-size: 42px;
 }
@@ -5147,6 +5187,15 @@ section.panels.testimonial-sec {
   }
 }
 @media screen and (max-width:991px){
+  .about-info {
+    padding: 50px 0 60px;
+}
+  .faq-cate li button.active::before{
+    width: 90px;
+  }
+  .bottomcorner.corner{
+    bottom: -1px;
+  }
   .careerDetailSidebar{
     padding: 10px;
   }
@@ -5498,6 +5547,14 @@ img.elepseImg2 {
 }
 
 @media screen and (max-width:767px){
+  .business-excelence-top p {
+    width: 100%;
+    /* margin: 0 auto 70px 0; */
+    margin: 0 auto 20px auto;
+}
+  ul.ClientelList{
+    margin-bottom: 0;
+  }
   .common-content h3,
   .elevetor-content h2,
   .about-info.career .common-content.career-content h3,
@@ -5516,10 +5573,10 @@ img.elepseImg2 {
     margin-bottom: 15px;
   }
   .about-info {
-    padding: 40px 0 100px;
+    padding: 40px 0 60px;
   }
   .innerBanner h3 {
-    font-size: 15px;
+    font-size: 32px;
     font-weight: 400;
 }
   .faq-sec h2,
@@ -5778,11 +5835,11 @@ img.elepseImg2 {
     margin-bottom: 40px;
   }
   .big-circle {
-    left: 92px;
-    right: 92px;
-    height: calc(50vh - 70px);
-    border-top-left-radius: 492px;
-    border-top-right-radius: 492px;
+    left: 30px;
+    right: 30px;
+    height: calc(50vh - 90px);
+    border-top-left-radius: 292px;
+    border-top-right-radius: 292px;
 }
 .small-circle {
   left: 17%;
@@ -5827,9 +5884,32 @@ img.elepseImg2 {
 .footer-info ul li span {
   font-size: 16px;
 }
+.currier-excelence-left {
+  flex-direction: column;
+}
+.currior-layout{
+  margin: 40px 0;
+}
+.career-choice-cntnt{
+  flex-direction: column;
+}
+.career-choice-cntnt-left,
+.career-choice-cntnt-right{
+  width: 100%;
+}
 }
 
 @media screen and (max-width:575px){
+  .nav-menu > ul > li:last-child{
+    margin-top: 10px;
+  }
+  .igniting-excellance-left.common-content.currier-cntnt {
+    padding-left: 0px !important;
+    padding-bottom: 30px;
+  }
+  .best-choice-agency {
+    padding: 20px 0;
+  }
   .common-content h3,
   .profit-part h3,
   .business-excelence h2,
@@ -5841,7 +5921,8 @@ img.elepseImg2 {
   .elevetor-content h2,
   .about-info.career .common-content.career-content h3,
   .about-info.career .current-openings.common-content .current-openings-left h3,
-  ul.career-left-list li h6 {
+  ul.career-left-list li h6,
+  .igniting-excellance-left.common-content.currier-cntnt h3 {
     font-size: 30px;
   }
   .cmsPage h2{
@@ -5918,7 +5999,7 @@ img.elepseImg2 {
     padding-top: 10px;
   }
   .about-info.career {
-    padding: 30px 0 100px 0;
+    padding: 30px 0 60px 0;
   }
   .award-recognition-card{
     flex-direction: column-reverse;
@@ -5947,7 +6028,11 @@ img.elepseImg2 {
   }
   .join-venture.raise-elevetor {
     margin: 40px 0;
+    padding-bottom: 40px;
   }
+  .about-info.clientel-slider .business-excelence-top {
+    padding: 0 0 20px 0;
+}
   .servicePage .services-list-icon{
     text-align: center;
     margin-bottom: 20px;
