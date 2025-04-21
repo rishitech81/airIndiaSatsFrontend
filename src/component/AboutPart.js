@@ -60,7 +60,7 @@ const AboutPart = ({data}) => {
               start: "top 30%", // Triggers when the top of element reaches 80% of viewport height
               end: "top 30%",   // Ends when top of element reaches 30% of viewport height
               scrub: true,      // Smoothens the animation with scroll
-              //markers:true,
+              // markers:true,
               pin:true
             },
           }

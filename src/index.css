@@ -255,7 +255,7 @@ ul.slick-dots {
 
 ul.sliderDots {
   position: absolute;
-  bottom:100px;
+  bottom:110px;
   left: 0;
   right: 0;
   display: flex;
@@ -308,13 +308,14 @@ ul.sliderDots li.active{
 .about-part{
   position: relative;
   height: 100vh;
+  /* max-height: 600px; */
 }
 .about-circle {
   width: 213px;
   height: 100px;
   background: #DA0E29;
   position: absolute;
-  top: -15%;
+  top: -100px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 9;
@@ -429,6 +430,7 @@ ul.sliderDots li.active{
   position: relative;
   height: 100vh;
   overflow: hidden;
+  max-height: 600px;
 }
 .circle {
   width: 155px;
@@ -843,6 +845,8 @@ img.bg-image {
   right: 0;
   width: 100%;
   bottom: 0;
+  display: flex;
+  align-items: center;
 }
 .succes-story-list.active {
 
@@ -904,6 +908,7 @@ img.bg-image {
   padding: 120px 0 0 0;
   height: 100vh;
   overflow: hidden;
+  max-height: 600px;
 }
 .aisats-info h2 {
   text-align: center;
@@ -972,6 +977,7 @@ img.radial.active{
   /* background: #202020; */
   padding: 80px 0;
   height: 100vh;
+  max-height: 545px;
   position: relative;
   z-index: 1;
   overflow: hidden;
@@ -1370,7 +1376,8 @@ img.radial.active{
   font-size: 24px;
 }
 .home-contact {
-  min-height: 100vh;
+  height: 100vh;
+  max-height: 605px;
   padding: 30px 0 80px 0;
   position: relative;
 }
@@ -2222,6 +2229,9 @@ img.elepseImg3 {
 }
 .panels {
   height: 100vh;
+}
+.panels.heightAuto{
+  height: auto;
 }
 .orange{
   background: #11192A;
@@ -6193,11 +6203,13 @@ h5.captionText {
   width: 100%;
   height: 100%;
   border-radius: 20px;
+  object-fit: cover;
 }
 .currier-excelence-gallery-right-box1 img {
   width: 100%;
   height: 100%;
   border-radius: 20px;
+  object-fit: cover;
 }
 .currier-excelence-gallery-right-box2 img {
   width: 100%;
@@ -6207,5 +6219,9 @@ h5.captionText {
 .currior-layout img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 /*================= Responsive End ================*/
+.about-part .pin-spacer{
+  margin: auto !important;
+}

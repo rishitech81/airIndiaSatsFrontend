@@ -226,7 +226,7 @@ useLayoutEffect(()=>{
 
     <>
 
-    <section class="panels">
+    <section class="panels heightAuto">
     <div className="our-progress" ref={containerRef}>
       {/* <div className='line3'></div>
       <div className='line4'></div> */}
@@ -273,7 +273,7 @@ useLayoutEffect(()=>{
       </div>
 </section>
 
-<section class="panels ns">
+<section class="panels ns heightAuto">
         <div className='container'>
               <div className='cardList'>
                     <div className='row align-items-start'>
