@@ -99,12 +99,22 @@ const AwardCertificate = ({data}) => {
     gsap.to(containerRef.current, {
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "top 30%",
+          start: "top 80%",
           end: "center center",
           scrub: true, 
-          markers:false,
-          onEnter: () => containerRef.current?.classList.add("active"),
-          onLeaveBack: () => containerRef.current?.classList.remove("active")
+          markers: false,
+          onEnter: () => {
+            // console.log("Entering: Adding class 'active'");
+            if (containerRef.current) {
+              containerRef.current.classList.add("active");
+            }
+          },
+          onLeaveBack: () => {
+            // console.log("Leaving: Removing class 'active'");
+            if (containerRef.current) {
+              containerRef.current.classList.remove("active");
+            }
+          }
         },
         borderRadius: "0%", // Changes the circle to a square
         duration: 2,

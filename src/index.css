@@ -74,11 +74,36 @@
   font-weight: bold;
   font-style: italic;
 }
-
+html{
+  scroll-behavior: smooth;
+}
 body{
   font-family: 'Calibri';
   font-weight: normal;
   font-style: normal;
+}
+body, 
+h1, 
+h2, 
+h3, 
+h4, 
+h5, 
+h6, 
+p,
+a,
+ul,
+li,
+ol,
+span,
+div,
+section,
+header,
+footer,
+main,
+aside,
+nav{
+  -webkit-font-smoothing: antialiased;
+  will-change: transform, opacity;
 }
 ul{
   list-style: none;
@@ -1376,8 +1401,8 @@ img.radial.active{
   font-size: 24px;
 }
 .home-contact {
-  height: 100vh;
-  max-height: 605px;
+  /* height: 100vh;*/
+  min-height: 605px; 
   padding: 30px 0 80px 0;
   position: relative;
 }
@@ -2232,6 +2257,9 @@ img.elepseImg3 {
 }
 .panels.heightAuto{
   height: auto;
+}
+.panels.ns.heightAuto{
+  min-height: 605px;
 }
 .orange{
   background: #11192A;
@@ -3971,7 +3999,8 @@ ul.ClientelList li img {
 .header.fixed {
   position: fixed;
   z-index: 999;
-  background: rgba(32,32,32,1);
+  /* background: rgba(32,32,32,1); */
+  background: rgba(32, 32, 32, 0.8);
 }
 
 .swipe-section {
@@ -4979,6 +5008,26 @@ section.panels.testimonial-sec {
 
 /*================= Responsive Start ================*/
 @media screen and (max-width:1199px){
+  .transport-solution,
+.aisats-info,
+.join-venture{
+  max-height: inherit;
+}
+.panels.ns.heightAuto{
+  min-height: inherit;
+}
+.venture-left-bottom{
+  transform: inherit !important;
+}
+.venture-right-bottom{
+  transform: inherit!important;
+}
+.venture-info{
+  position: relative;
+  z-index: 2;
+}
+
+
   .cmsPage h2{
     font-size: 40px;
     line-height: 1.2;

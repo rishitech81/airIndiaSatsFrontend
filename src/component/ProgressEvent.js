@@ -278,7 +278,7 @@ useLayoutEffect(()=>{
               <div className='cardList'>
                     <div className='row align-items-start'>
                                       <div className='col-lg-6'>
-                                               <div className='events-lft' ref={boxRef11}>
+                                               <div className='events-lft' >
                                                    <h3>{event?.title}</h3>
                                                    <p>{event?.description}</p>
                    
