@@ -235,7 +235,10 @@ const HandleImage = (e) => {
         </div>
       </div>
     </div>
-    <Modal show={show} onHide={handleClose} size="lg">
+    <Modal  scrollable show={show} onHide={handleClose} style={{ height: "calc(100vh - 40px)" }}
+    dialogClassName="modal-30w" size="lg" aria-labelledby="example-custom-modal-styling-title">
+    {/* <Modal show={show} onHide={handleClose} size="lg" aria-labelledby="contained-modal-title-vcenter"
+      centered> */}
         <Modal.Header closeButton>
           <Modal.Title>Apply Now</Modal.Title>
         </Modal.Header>

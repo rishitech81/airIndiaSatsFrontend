@@ -6274,3 +6274,8 @@ h5.captionText {
 .about-part .pin-spacer{
   margin: auto !important;
 }
+
+.modal-body .modal-form{
+  max-height: 370px;
+  overflow-y: auto;
+}
