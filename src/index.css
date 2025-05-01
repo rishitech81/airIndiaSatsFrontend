@@ -103,7 +103,7 @@ main,
 aside,
 nav{
   -webkit-font-smoothing: antialiased;
-  will-change: transform, opacity;
+  will-change: opacity;
 }
 ul{
   list-style: none;
@@ -1491,11 +1491,25 @@ img.radial-one {
   padding: 22px 0 0 0;
   text-align: center;
   margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
 }
 .copy-right p {
   color: #c9c9c9;
   margin: 0;
 }
+.copy-right p a{
+  color: #DA0E29;
+  transition: all 300ms ease-in-out;
+  font-weight: 600;
+}
+.copy-right p a:hover{
+  color: #fff;
+}
+
 .inner-container1 {
   width: 527px;
   max-width: 100%;
@@ -5602,6 +5616,13 @@ img.elepseImg2 {
   }
   .team-member h2{
     font-size: 36px;
+  }
+  .copy-right{
+    justify-content: center;
+    gap: 4px;
+  }
+  .copy-right p{
+    line-height: 1.2;
   }
 }
 
