@@ -107,7 +107,7 @@ const Header = () => {
                             <NavLink to={`${_url}/faq`} className={({ isActive }) => (isActive ? "active" : undefined)} >FAQ</NavLink>  
                             </li >
                             <li onClick={()=> dispatch(sidebarAction(false)) }>
-                            <NavLink to={`${_url}/privacy-policy`} className={({ isActive }) => (isActive ? "active" : undefined)} >Terms & Policy</NavLink>  
+                            <NavLink to={`${_url}/privacy-policy`} className={({ isActive }) => (isActive ? "active" : undefined)} >Privacy & Policies</NavLink>  
                             </li>
                             {customMenu?.map((menu, i)=>{
                                 return (

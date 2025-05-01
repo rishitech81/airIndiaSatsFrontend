@@ -2,7 +2,7 @@
   "name": "airindia",
   "version": "0.1.1",
   "private": true,
-  "homepage": "https://airindiasats.shyamfuture.in/",
+  "homepage": "https://airindiasats.shyamfuture.in/dev",
   "dependencies": {
     "@fancyapps/ui": "^5.0.36",
     "@fortawesome/fontawesome-svg-core": "^6.7.2",

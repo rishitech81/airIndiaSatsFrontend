@@ -226,7 +226,7 @@ const Footer = () => {
             </div>
             <div className='copy-right'>
                 <p>© {new Date().getFullYear()} – AISATS Noida Cargo Terminal Pvt Ltd | All rights reserved.</p>
-                <p>Powered By Shyam <a href="https://www.shyamfuture.com" target="_blank" rel="noopener noreferrer">Shyam Future Tech Pvt. Ltd.</a></p>
+                <p>Powered By <a href="https://www.shyamfuture.com" target="_blank" rel="noopener noreferrer">Shyam Future Tech Pvt. Ltd.</a></p>
             </div>
         </div>
      
