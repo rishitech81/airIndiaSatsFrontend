@@ -5,6 +5,7 @@ import { NavLink } from 'react-router-dom';
 import { GetMediaAwards, GetMediaAwardsList, GetMediaevents, GetMediaeventsList, URL } from '../utils/ApiConnection';
 import Loader from '../utils/Loader';
 import { _url } from '../utils/Constants';
+import Footer from '../common/Footer';
 
 const NewsEvents = () => {
 
@@ -108,7 +109,7 @@ const NewsEvents = () => {
                 
                   </div>
                   <div className='award-recognition-card-right'>
-                    <img src={URL + item?.news_images[0]?.file_path} alt="" />
+                    <img src={item?.news_images[0]?.file_path == null ? IMAGE.default_img :   URL + item?.news_images[0]?.file_path} alt="" />
                   </div>
                 </div>
 
@@ -126,7 +127,7 @@ const NewsEvents = () => {
     </div>
 
 
-
+<Footer />
 
   </div>
   )

@@ -4,11 +4,13 @@ import { IMAGE } from '../utils/Theme'
 import { NavLink, useLocation, useParams } from 'react-router-dom';
 import { GetAwardDetails, GetMediaAwards, GetMediaAwardsList, GetSuccessstoryDetails, GetSuccessstoryInfo, URL } from '../utils/ApiConnection';
 import Loader from '../utils/Loader';
+import Footer from '../common/Footer';
 
 const SuccessstoryDetails = () => {
   const [info, setinfo] = useState("")
     const [details, setdetails] = useState([])
       const [loading, setloading] = useState(false)
+       const [isdata, setisdata] = useState(false)
 
     let {id} = useParams()
 
@@ -31,9 +33,12 @@ const SuccessstoryDetails = () => {
           setinfo(response)
          }
 
-         if(response1){
-          setdetails(response1)
-         }
+          if (response1?.status == 200) {
+                        setdetails(response1?.data)
+                        console.log("details", response1)
+                      } else if(response1?.status == 404){
+                    setisdata(true)
+                      }
     
     
                     
@@ -44,7 +49,11 @@ const SuccessstoryDetails = () => {
     <div className='innerpage'>
     {loading && <Loader/>}
       <InnnerBanner image={URL +  info?.banner?.file_path} title={details?.blog_title} />
-
+ {isdata ?
+      <div className='py-5 text-center my-5'>
+      <h3>Data not found</h3>
+</div>
+      :
       <div className='awardDetailsSec'>
         <div className='container'>
           <div className='detailsTham'>
@@ -59,6 +68,8 @@ const SuccessstoryDetails = () => {
           </div>
         </div>
       </div>
+}
+      <Footer />
     </div>
     </>
   )

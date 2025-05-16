@@ -7,6 +7,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
 import { GetPrivacy } from '../utils/ApiConnection'
 import Loader from '../utils/Loader'
+import Footer from '../common/Footer'
 
 const PrivacyPolicy = () => {
 
@@ -52,7 +53,7 @@ const PrivacyPolicy = () => {
 
 
     </div>
-
+<Footer />
   </div>
   )
 }

@@ -12,7 +12,7 @@ const EventCard = ({item}) => {
   return (
     <div className='eventCard'>
         <div className='eventCard-image'>
-            <img src={URL + item?.news_images[0]?.file_path
+            <img src={item?.news_images[0]?.file_path == null ? IMAGE.default_img :  URL + item?.news_images[0]?.file_path
 
 } />
         </div>

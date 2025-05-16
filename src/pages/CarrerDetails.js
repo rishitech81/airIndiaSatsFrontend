@@ -7,7 +7,9 @@ import Modal from 'react-bootstrap/Modal';
 import { toast } from 'react-toastify'
 import FormDataApi from '../utils/FormDataApi'
 import Loader from '../utils/Loader';
-
+import Footer from '../common/Footer';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 const CarrerDetails = () => {
   const [info, setinfo] = useState("")
   const [carrerdetails, setcarrerdetails] = useState("")
@@ -41,7 +43,7 @@ const [isChecked, setIsChecked] = useState(false);
 const [isChecked1, setIsChecked1] = useState(false);
 const [selectedOption, setSelectedOption] = useState("experince");
    const [loading, setloading] = useState(false)
-
+const [error, seterror] = useState("")
 
 const handleCheckboxChange = (event) => {
   setIsChecked(event.target.checked);
@@ -116,31 +118,43 @@ const handleRadioChange = (event) => {
 async function SubmitHandle() {
   let reg = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w\w+)+$/;
   if(fname == ''){
-    toast.error("First name is required")
+    seterror("First name is required")
+
   } else if(lname == ''){
-    toast.error("Last name is required")
+        seterror("Last name is required")
   } else if(email == ''){
-    toast.error("Email is required")
+      seterror("Email is required")
+
   }else if (reg.test(email) === false) {
-    toast.error('Email should be proper!');
+      seterror("Email should be proper!")
+
 } else if(mobile == ''){
-    toast.error("Mobile is required")
+      seterror("Mobile is required")
+
   } else if(address == ''){
-    toast.error("Address is required")
+     seterror("Address is required")
+
   }else if(qualify == ''){
-    toast.error("Qualification is required")
+       seterror("Qualification is required")
+
   } else if(selectedOption == 'experince' && cname == ''){
-    toast.error("Company name is required")
+       seterror("Company name is required")
+
   } else if(selectedOption == 'experince' && holding == ''){
-    toast.error("Holding position is required")
+         seterror("Holding position is required")
+
   } else if(selectedOption == 'experince' && ldate == ''){
-    toast.error("Last working date is required")
+           seterror("Last working date is required")
+   
   } else if(selectedOption == 'experince' && leaving == ''){
-    toast.error("Leaving is required")
+      seterror("Leaving is required")
+  
   }else if(selectedOption == 'experince' && experienceyear == ''){
-    toast.error("Total experince is required")
+     seterror("Total experince is required")
+
   }else if(file == ''){
-    toast.error("CV is required")
+      seterror("CV is required")
+
   } else {
 
     var FormData = require('form-data');
@@ -234,6 +248,7 @@ const HandleImage = (e) => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
     <Modal  scrollable show={show} onHide={handleClose} style={{ height: "calc(100vh - 40px)" }}
     dialogClassName="modal-30w" size="lg" aria-labelledby="example-custom-modal-styling-title">
@@ -241,6 +256,7 @@ const HandleImage = (e) => {
       centered> */}
         <Modal.Header closeButton>
           <Modal.Title>Apply Now</Modal.Title>
+          <span className='errorMsg'>{error}</span>
         </Modal.Header>
         <Modal.Body>
               <div className='row modal-form'>
@@ -250,6 +266,7 @@ const HandleImage = (e) => {
                       <input type='text' className='form-control'
                       value={fname}
                       onChange={(e)=>setfname(e.target.value)}
+                      required
                       />
                   </div>
                 </div>
@@ -438,6 +455,7 @@ const HandleImage = (e) => {
          
         </Modal.Footer>
       </Modal>
+        <ToastContainer autoClose={3000} position="top-right" />
     </>
   )
 }

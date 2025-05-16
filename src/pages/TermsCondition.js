@@ -6,6 +6,7 @@ import { NavLink } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
 import { GetPrivacy, GetTerms } from '../utils/ApiConnection'
+import Footer from '../common/Footer'
 
 const TermsCondition = () => {
 
@@ -49,7 +50,7 @@ const TermsCondition = () => {
 
 
     </div>
-
+<Footer />
   </div>
   )
 }

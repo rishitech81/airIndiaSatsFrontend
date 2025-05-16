@@ -11,6 +11,7 @@ import { toast } from 'react-toastify'
 import FormDataApi from '../utils/FormDataApi'
 import Loader from '../utils/Loader'
 import { _url } from '../utils/Constants'
+import Footer from '../common/Footer'
 
 const Carrer = () => {
 
@@ -552,7 +553,7 @@ const HandleImage = (e) => {
          
         </Modal.Footer>
       </Modal>
-
+      <Footer />
     </div>
 
 

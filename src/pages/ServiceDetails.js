@@ -8,6 +8,7 @@ import { faStar } from '@fortawesome/free-solid-svg-icons'
 import { GetAddMoreAbout, GetServiceDetails, GetservicesInfo, URL } from '../utils/ApiConnection'
 import { _url } from '../utils/Constants'
 import Loader from '../utils/Loader'
+import Footer from '../common/Footer'
 
 
 
@@ -17,7 +18,7 @@ const ServiceDetails = () => {
   const [info, setinfo] = useState("")
   const [details, setdetails] = useState("")
  const [loading, setloading] = useState(false)
-
+ const [isdata, setisdata] = useState(false)
        let {id} = useParams()
 
    useEffect(()=>{
@@ -32,9 +33,11 @@ const ServiceDetails = () => {
                        let response = await GetservicesInfo()
               let responsedata = await GetServiceDetails(id)
               setloading(false)
-                      if (responsedata) {
-                        setdetails(responsedata)
+                      if (responsedata?.status == 200) {
+                        setdetails(responsedata?.data)
                         console.log("details", responsedata)
+                      } else if(responsedata?.status == 404){
+                    setisdata(true)
                       }
 
                    
@@ -60,7 +63,12 @@ const ServiceDetails = () => {
     <div className='innerpage'>
           {loading && <Loader/>}
       <InnnerBanner image={URL +  info?.banner?.file_path} title={details?.service_name} />
-      <div className='about-info'>
+      {isdata ?
+      <div className='py-5 text-center my-5'>
+      <h3>Data not found</h3>
+</div>
+      :
+     <div className='about-info'>
 
         <div className='container'>
         <div className='igniting-excellance transport-modes service-details'>
@@ -140,9 +148,12 @@ const ServiceDetails = () => {
 
 
       </div>
+        
+    }
+ 
 
 
-
+<Footer />
 
     </div>
   )

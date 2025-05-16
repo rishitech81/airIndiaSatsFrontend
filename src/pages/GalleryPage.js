@@ -12,6 +12,7 @@ import "slick-carousel/slick/slick-theme.css";
 import { Fancybox } from "@fancyapps/ui";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
 import Loader from '../utils/Loader';
+import Footer from '../common/Footer';
 
 const GalleryPage = () => {
 
@@ -26,11 +27,11 @@ const GalleryPage = () => {
 
   var settings = {
     dots: false,
-    infinite: true,
+    infinite: false,
     speed: 2000,
     slidesToShow: 3,
     initialSlide: 3,
-    centerMode: true,
+    centerMode: false,
     initialSlide: 0,
     centerPadding:'100px',
     autoplay:true,
@@ -115,7 +116,7 @@ about_text
         {client?.map((item, i)=>{
           return (
             <div className='gallery-image' key={i} >
-               <a data-fancybox="gallery" href={URL + item?.file_path}>
+               <a >
               <img alt="" src={URL + item?.file_path} />
               <div className='hover-effect'>
               <h4>{item?.title}</h4>
@@ -131,12 +132,13 @@ about_text
 
 
         <div className='container'>
-
+{client?.length > 0 &&
             <div className='text-center mb-5'>
               {  !toggle &&
               <button className='ThemeBtn' onClick={()=>settoggle(!toggle)}>{toggle ? 'View Less' : 'View More'}</button>
               }
               </div>
+}
 
 {toggle && 
 
@@ -164,7 +166,7 @@ about_text
       </div>
 
 
-
+<Footer />
 
     </div>
   )

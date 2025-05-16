@@ -486,9 +486,11 @@ export const GetAwardDetails = async (body) =>{
 
         let response = await axios.get(`${_URL}media/award/detail/${body}`, {headers})
 
-        return response?.data
+        return response
 
-    } catch(error){}
+    } catch(error){
+         return error?.response
+    }
 }
 
 export const GetEventDetails = async (body) =>{
@@ -497,9 +499,11 @@ export const GetEventDetails = async (body) =>{
 
         let response = await axios.get(`${_URL}media/news-event/detail/${body}`, {headers})
 
-        return response?.data
+        return response
 
-    } catch(error){}
+    } catch(error){
+          return error?.response
+    }
 }
 
 export const GetCarrerDetails = async (body) =>{
@@ -519,9 +523,11 @@ export const GetSuccessstoryDetails = async (body) =>{
 
         let response = await axios.get(`${_URL}success-story/detail/${body}`, {headers})
 
-        return response?.data
+        return response
 
-    } catch(error){}
+    } catch(error){
+        return error?.response
+    }
 }
 
 
@@ -531,9 +537,11 @@ export const GetServiceDetails = async (body) =>{
 
         let response = await axios.get(`${_URL}service/detail/${body}`, {headers})
 
-        return response?.data
+        return response
 
-    } catch(error){}
+    } catch(error){
+         return error?.response
+    }
 }
 
 export const GetCMSDetails = async (body) =>{
@@ -541,6 +549,30 @@ export const GetCMSDetails = async (body) =>{
     try{
 
         let response = await axios.get(`${_URL}page/${body}`, {headers})
+
+        return response
+
+    } catch(error){
+        return error?.response
+    }
+}
+
+export const GetCredential = async () =>{
+
+    try{
+
+        let response = await axios.get(`${_URL}credentials/info`, {headers})
+
+        return response?.data
+
+    } catch(error){}
+}
+
+export const GetCredentialList = async () =>{
+
+    try{
+
+        let response = await axios.get(`${_URL}credentials/list`, {headers})
 
         return response?.data
 

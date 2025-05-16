@@ -88,7 +88,9 @@ import loader from '../assets/images/loader.gif'
 import check_icon from '../assets/images/check_icon.png'
 import circle_check from '../assets/images/circle-check.png'
 import quote_left from '../assets/images/quote-left.png'
-
+import default_img from '../assets/images/default.png'
+import pdf from '../assets/images/folder.png'
+import sponsorone from '../assets/images/sponsorone.png'
 
 
 export  const IMAGE = {
@@ -178,5 +180,8 @@ export  const IMAGE = {
     loader:loader,
     check_icon:check_icon,
     circle_check:circle_check,
-    quote_left:quote_left
+    quote_left:quote_left,
+    default_img:default_img,
+    pdf:pdf,
+    sponsorone:sponsorone
 }

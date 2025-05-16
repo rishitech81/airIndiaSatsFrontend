@@ -7,6 +7,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
 import { GetTender, GetTenderCategoryList, GetTenderList, URL } from '../utils/ApiConnection';
 import Loader from '../utils/Loader';
+import Footer from '../common/Footer';
+import moment from 'moment/moment';
 
 const Tenders = () => {
 
@@ -91,8 +93,6 @@ const  SearchHandle  = async (value) => {
 
 
 
-console.log("wordCount", wordCount)
-
 
 
   return (
@@ -153,22 +153,23 @@ console.log("wordCount", wordCount)
                   <div className='tender-cards-bottom-left'>
                     <div className='tender-cards-bottom-left-cntnt'>
                       <p>Start Date</p>
-                      <span>{item?.start_at}</span>
+                      <span>{moment(item?.start_at).format("DD-MM-YYYY")}</span>
                     </div>
                     <div className='tender-cards-bottom-left-cntnt'>
                       <p>End Date</p>
-                      <span>{item?.end_at}</span>
+                      <span>{moment(item?.end_at).format("DD-MM-YYYY")}</span>
                     </div>
                   </div>
                   {item?.corrigendum_tender == 'yes' && 
                   <div className='tender-cards-bottom-left'>
                     <div className='tender-cards-bottom-left-cntnt'>
                       <p>Corrigendum Start Date</p>
-                      <span>{item?.corrigendum_start_at}</span>
+                      <span>{moment(item?.corrigendum_start_at).format("DD-MM-YYYY")}</span>
                     </div>
                     <div className='tender-cards-bottom-left-cntnt'>
                       <p>Corrigendum End Date</p>
-                      <span>{item?.corrigendum_end_at}</span>
+                      <span>{moment(item?.corrigendum_end_at).format("DD-MM-YYYY")}</span>
+                  
                     </div>
                   </div>
             }
@@ -199,7 +200,7 @@ console.log("wordCount", wordCount)
       </div>
 
 
-
+<Footer />
 
     </div>
   )

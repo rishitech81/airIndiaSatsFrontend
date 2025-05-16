@@ -6,6 +6,7 @@ import { GetCMSDetails, GetServiceDetails, GetServiceList,GetFaqpagewiseList, UR
 import Faq from '../component/Faq'
 import { _url } from '../utils/Constants'
 import Loader from '../utils/Loader'
+import Footer from '../common/Footer'
 
 
 const CurrierService = () => {
@@ -16,11 +17,12 @@ const CurrierService = () => {
   const [details, setdetails] = useState("")
  const [loading, setloading] = useState(false)
  const [faqList, setfaqList] = useState([])
+ const [isdata, setisdata] = useState(false)
 
     useEffect(() => {
         window.scrollTo(0, 0);
         getApi()
-    }, [])
+    }, [id])
 
 
     const getApi = async () => {
@@ -29,14 +31,19 @@ const CurrierService = () => {
         let responsedata = await GetCMSDetails(id)
     
         setloading(false)
-        if (responsedata) {
-            setdetails(responsedata)
+
+
+          if (responsedata?.status == 200) {
+                         setdetails(responsedata?.data)
            console.log("details", responsedata)
-           let responseFaq = await GetFaqpagewiseList(responsedata?.page_menu)
+           let responseFaq = await GetFaqpagewiseList(responsedata?.data?.page_menu)
            if(responseFaq){
             setfaqList(responseFaq?.results)
         }
-        }
+                      } else if(responsedata?.status == 404){
+                         setisdata(true)
+                      }
+
        
     }
 
@@ -46,7 +53,12 @@ const CurrierService = () => {
     return (
         <div className='innerpage'>
               {loading && <Loader/>}
-            <InnnerBanner image={URL + details?.banner?.file_path} title={details?.banner?.banner_text} />
+            <InnnerBanner image={isdata || details?.banner?.file_path == '' ? IMAGE.innerbanner :  URL + details?.banner?.file_path} title={details?.banner?.banner_text} />
+            {isdata ?
+      <div className='py-5 text-center my-5'>
+      <h3>Data not found</h3>
+</div>
+      :
             <div className='commonLayout'>
 
                 {details?.block_a !== null &&
@@ -249,6 +261,10 @@ const CurrierService = () => {
 
 }
             </div>
+
+}
+
+            <Footer />
         </div>
     )
 }

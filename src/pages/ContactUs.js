@@ -5,6 +5,7 @@ import { toast } from 'react-toastify'
 import { GetContactus, GetCountry, Getpurpose, GetsiteInfo, postContact, URL } from '../utils/ApiConnection'
 import { GoogleMap, LoadScript, Marker } from '@react-google-maps/api';
 import Loader from '../utils/Loader'
+import Footer from '../common/Footer'
 
 const ContactUs = () => {
 
@@ -345,7 +346,7 @@ const ContactUs = () => {
     </div>
 
    
-
+    <Footer />
 
 </div>
 

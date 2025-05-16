@@ -7,6 +7,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faStar } from '@fortawesome/free-solid-svg-icons'
 import { GetAboutClients, GetAboutReview, GetAddMoreAbout, URL } from '../utils/ApiConnection'
 import { _url } from '../utils/Constants'
+import Footer from '../common/Footer'
 
 
 
@@ -237,6 +238,8 @@ const WhyAirIndia = () => {
                         </div>
 
               </div>
+
+              {client?.length > 0 && 
               <div className='client-section'>
               <div className='container'>
 
@@ -254,7 +257,8 @@ const WhyAirIndia = () => {
                 </div>
             </div>
              </div>
-
+}
+{review?.length > 0 && 
              <div className='our-review'>
                 <div className='container'>
 
@@ -280,7 +284,7 @@ const WhyAirIndia = () => {
               </div>
              </div>
 
-
+                      }
 
 
 
@@ -292,7 +296,7 @@ const WhyAirIndia = () => {
       </div>
 
 
-
+<Footer />
 
     </div>
   )

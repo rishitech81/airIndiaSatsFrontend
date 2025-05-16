@@ -8,6 +8,7 @@ import CommonTop from '../component/CommonTop'
 import InnerMid from '../component/InnerMid'
 import Loader from '../utils/Loader'
 import { _url } from '../utils/Constants'
+import Footer from '../common/Footer'
 
 
 const SuccessStory = () => {
@@ -97,6 +98,7 @@ const SuccessStory = () => {
 
 
             </div>
+            <Footer />
         </div>
     )
 }

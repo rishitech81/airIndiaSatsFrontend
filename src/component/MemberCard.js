@@ -24,7 +24,8 @@ const MemberCard = ({item}) => {
         <div className='memberCard-info'>
             <h4>{item?.member_name}</h4>
             <span>{item?.designation}</span>
-            <p>{item?.description}</p>
+            <div dangerouslySetInnerHTML={{__html:item?.description}} />
+            {/* <p>{item?.description}</p> */}
             {/* <ul>
                 <li>
                     <a href={item?.facebook_link} target='_blank'>
@@ -62,7 +63,8 @@ const MemberCard = ({item}) => {
                 <div className='col-lg-8'>
                 <h4>{items?.member_name}</h4>
             <span>{items?.designation}</span>
-            <p>{items?.description}</p>
+            <div dangerouslySetInnerHTML={{__html:item?.description}} />
+       
                 </div>
             </div>
       

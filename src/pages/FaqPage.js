@@ -5,6 +5,7 @@ import { IMAGE } from '../utils/Theme'
 import { GetFaqCategoryList, GetFaqList, GetFaqpagewiseList, URL } from '../utils/ApiConnection'
 import { Accordion } from 'react-bootstrap'
 import Loader from '../utils/Loader'
+import Footer from '../common/Footer'
 
 const FaqPage = () => {
 
@@ -115,7 +116,7 @@ const FaqPage = () => {
         </div>
 
        
-
+<Footer />
 
     </div>
   )
