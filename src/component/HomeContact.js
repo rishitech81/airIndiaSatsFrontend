@@ -7,7 +7,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
-const HomeContact = ({ data }) => {
+const HomeContact = ({ data, data1 }) => {
   const [countryList, setcountryList] = useState([]);
   const [PurposeList, setPurposeList] = useState([]);
   const [name, setname] = useState("");
@@ -105,8 +105,8 @@ const HomeContact = ({ data }) => {
         <div className="contact-form" ref={boxRef}>
           <img src={IMAGE.slide_circle} className="radial-one" />
           <h2>
-            Stop Waiting <br></br>
-            Start <span>Shipping</span>
+            {data1?.heading_text_1} <br></br>
+           <span>{data1?.heading_text_2}</span>
           </h2>
           <h3>Contact US</h3>
           <div className="row contactForm">

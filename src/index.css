@@ -1286,9 +1286,10 @@ img.radial.active{
   color: #202020;
 }
 .test-image img {
-  width: 370px;
-  margin: 0 auto;
-  border-radius: 10px;
+    width: auto;
+    margin: 0 auto;
+    border-radius: 10px;
+    max-width: 370px;
 }
 .testimonial-sec ul.slick-dots {
   display: none !important;

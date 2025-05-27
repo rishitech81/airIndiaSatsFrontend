@@ -331,7 +331,7 @@ const ProgressEvent = ({ progress, event, data }) => {
                 {event?.client_tele?.map((item, i) => {
                   return (
                     <div key={i}>
-                      <div className="row">
+                      <div className="row align-items-center">
                         <div className="col-lg-6">
                           <div className="testi-info">
                             <p>{item?.client_feedback}</p>

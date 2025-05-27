@@ -123,7 +123,7 @@ const Index = () => {
       {/* <CarrerOpportunity data={HomeData?.
 career
 } /> */}
-      <HomeContact data={HomeData?.sat_offer} />
+      <HomeContact data={HomeData?.sat_offer} data1={HomeData?.contact_us} />
       <Footer/>
       </div>
 
