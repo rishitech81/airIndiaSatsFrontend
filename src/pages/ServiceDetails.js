@@ -122,7 +122,8 @@ const ServiceDetails = () => {
            <div className='details-div-left'>
            <h5 className='captionText'>{details?.why_caption}</h5>
            <h3>{details?.why_introduction}</h3>
-           <p>{details?.why_description}</p>
+             <div dangerouslySetInnerHTML={{__html:details?.why_description}} />
+           
 
           {details?.why_reason_list?.map((item, i)=>{
             return (
@@ -138,9 +139,11 @@ const ServiceDetails = () => {
             </div>
       </div>
       <div className='col-lg-6'>
+        {details?.why_file_path !== null &&
            <div className='details-div-right'>
            <img  src={URL + details?.why_file_path} />
             </div>
+}
       </div>
     </div>
   </div>
