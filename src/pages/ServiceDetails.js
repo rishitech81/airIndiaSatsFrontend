@@ -95,7 +95,7 @@ const ServiceDetails = () => {
 
                   
                 <div className='progree-btn upper-case'>
-                  <NavLink to={`${_url}/contact-us`}>Contact US</NavLink>
+                  <NavLink to={`/contact-us`}>Contact US</NavLink>
                 </div>
 
          

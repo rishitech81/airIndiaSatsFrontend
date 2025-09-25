@@ -84,7 +84,7 @@ const ServiceList = () => {
                   <div className="col-lg-2 col-md-1 col-sm-2 col-2">
                     <div className="services-list-info text-end">
                       <NavLink
-                        to={`${_url}/service-details/${item?.slug_name}`}
+                        to={`/service-details/${item?.slug_name}`}
                       >
                         <img src={IMAGE.arrowIcon} />
                       </NavLink>

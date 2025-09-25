@@ -322,7 +322,7 @@ const HandleImage = (e) => {
                        <h6>{item?.job_location}</h6> 
                       <p className='year-exp'>{item?.year_of_experience}+ Years Experience</p>
                       <div className='opening-list-button'>
-                        <NavLink className='ThemeBtn' to={`${_url}/carrer-details/${item?.uuid}`}>Job Details <img src={IMAGE.bent_arrow} alt="" /></NavLink>
+                        <NavLink className='ThemeBtn' to={`/carrer-details/${item?.uuid}`}>Job Details <img src={IMAGE.bent_arrow} alt="" /></NavLink>
                        {/* <button className='ThemeBtn' onClick={()=>{
                         setShow(true)
                         setJobId(item?.uuid)

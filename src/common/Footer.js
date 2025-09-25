@@ -162,28 +162,13 @@ const Footer = () => {
                   <div className="footer-widget">
                     <ul>
                       <li>
-                        <NavLink to={`${_url}/about-us`}>About Us</NavLink>
+                        <NavLink to={`/about-us`}>About Us</NavLink>
                       </li>
                       <li>
-                        <NavLink to={`${_url}/services`}>Services</NavLink>
+                        <NavLink to={`/services`}>Services</NavLink>
                       </li>
                       <li>
-                        <NavLink to={`${_url}/awards`}>Media </NavLink>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-                <div className="col-lg-4">
-                  <div className="footer-widget">
-                    <ul>
-                      <li>
-                        <NavLink to={`${_url}/career`}>Careers</NavLink>
-                      </li>
-                      <li>
-                        <NavLink to={`${_url}/clientele`}>Clientele</NavLink>
-                      </li>
-                      <li>
-                        <NavLink to={`${_url}/tenders`}>Tenders </NavLink>
+                        <NavLink to={`/awards`}>Media </NavLink>
                       </li>
                     </ul>
                   </div>
@@ -192,13 +177,28 @@ const Footer = () => {
                   <div className="footer-widget">
                     <ul>
                       <li>
-                        <NavLink to={`${_url}/contact-us`}>Contact Us</NavLink>
+                        <NavLink to={`/career`}>Careers</NavLink>
                       </li>
                       <li>
-                        <NavLink to={`${_url}/faq`}>FAQ</NavLink>
+                        <NavLink to={`/clientele`}>Clientele</NavLink>
                       </li>
                       <li>
-                        <NavLink to={`${_url}/terms-condions`}>
+                        <NavLink to={`/tenders`}>Tenders </NavLink>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div className="col-lg-4">
+                  <div className="footer-widget">
+                    <ul>
+                      <li>
+                        <NavLink to={`/contact-us`}>Contact Us</NavLink>
+                      </li>
+                      <li>
+                        <NavLink to={`/faq`}>FAQ</NavLink>
+                      </li>
+                      <li>
+                        <NavLink to={`/terms-condions`}>
                           Terms & Conditions
                         </NavLink>
                       </li>

@@ -257,7 +257,7 @@ const ProgressEvent = ({ progress, event, data }) => {
                         })} */}
               </div>
               <div className="text-center progree-btn">
-                <NavLink to={`${_url}/gallery`}>View More</NavLink>
+                <NavLink to={`/gallery`}>View More</NavLink>
               </div>
             </div>
           </div>
@@ -289,7 +289,7 @@ const ProgressEvent = ({ progress, event, data }) => {
                               <h6>{item?.news_title}</h6>
 
                               <NavLink
-                                to={`${_url}/event-details/${item?.slug_name}`}
+                                to={`/event-details/${item?.slug_name}`}
                               >
                                 Learn More
                               </NavLink>
@@ -343,7 +343,7 @@ const ProgressEvent = ({ progress, event, data }) => {
                         </div>
                         <div className="col-lg-6">
                           <div className="test-image">
-                            <NavLink to={`${_url}/clientele`}>
+                            <NavLink to={`/clientele`}>
                               <img src={URL + item?.file_path} />
                             </NavLink>
                           </div>
@@ -374,7 +374,7 @@ const ProgressEvent = ({ progress, event, data }) => {
           <div className="oportunity-info" ref={boxRefTxt1}>
             <h3>{data?.title}</h3>
             <p>{data?.description}</p>
-            <NavLink to={`${_url}/career`}>
+            <NavLink to={`/career`}>
               Career Opportunities <img src={IMAGE.Arrow_one} />
             </NavLink>
             <ul>

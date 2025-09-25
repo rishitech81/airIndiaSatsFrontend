@@ -79,7 +79,7 @@ const SuccessStory = () => {
                     <div className='col-lg-1 col-md-1 col-sm-2 col-2'>
                         <div className='list-info-icon'>
                           
-                          <NavLink to={`${_url}/successstory-details/${item?.slug_name}`}><img src={IMAGE.arrowIcon} /></NavLink>
+                          <NavLink to={`/successstory-details/${item?.slug_name}`}><img src={IMAGE.arrowIcon} /></NavLink>
                         </div>
                     </div>
                 </div>

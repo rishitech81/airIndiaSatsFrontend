@@ -120,7 +120,7 @@ const PopulerServices = () => {
                 >
                   <h3>{item?.service_name}</h3>
                   <p>{item?.short_description}</p>
-                  <NavLink to={`${_url}/service-details/${item?.slug_name}`}>
+                  <NavLink to={`/service-details/${item?.slug_name}`}>
                     Learn More <img src={IMAGE.Arrow_one} />
                   </NavLink>
                 </div>

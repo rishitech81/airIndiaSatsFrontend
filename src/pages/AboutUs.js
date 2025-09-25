@@ -172,7 +172,7 @@ const AboutUs = () => {
                 <div className="lifeat-left">
                   <h3>Life AT AISATS Noida Cargo Terminal Pvt Ltd</h3>
                   <p>{info?.career_cta?.content}</p>
-                  <NavLink to={`${_url}/career`}> {info?.career_cta?.botton_txt}</NavLink>
+                  <NavLink to={`/career`}> {info?.career_cta?.botton_txt}</NavLink>
                   {/* <a href={info?.career_cta?.detail_link} target="_blank">
                    
                   </a> */}

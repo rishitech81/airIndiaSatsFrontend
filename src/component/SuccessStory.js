@@ -99,7 +99,7 @@ const SuccessStory = ({ data }) => {
                 <div className="succes-story-list-left right-part">
                   <p>{Servicess?.[0]?.blog_short_description}</p>
                   <NavLink
-                    to={`${_url}/successstory-details/${Servicess?.[0]?.slug_name}`}
+                    to={`/successstory-details/${Servicess?.[0]?.slug_name}`}
                   >
                     <img src={IMAGE.arrow} />
                   </NavLink>
@@ -163,7 +163,7 @@ const SuccessStory = ({ data }) => {
                     <div className="succes-story-list-left right-part">
                       <p>{Servicess?.[1]?.blog_short_description}</p>
                       <NavLink
-                        to={`${_url}/successstory-details/${Servicess?.[1]?.slug_name}`}
+                        to={`/successstory-details/${Servicess?.[1]?.slug_name}`}
                       >
                         <img src={IMAGE.arrow} />
                       </NavLink>
@@ -229,7 +229,7 @@ const SuccessStory = ({ data }) => {
                     <div className="succes-story-list-left right-part">
                       <p>{Servicess?.[2]?.blog_short_description}</p>
                       <NavLink
-                        to={`${_url}/successstory-details/${Servicess?.[2]?.slug_name}`}
+                        to={`/successstory-details/${Servicess?.[2]?.slug_name}`}
                       >
                         <img src={IMAGE.arrow} />
                       </NavLink>

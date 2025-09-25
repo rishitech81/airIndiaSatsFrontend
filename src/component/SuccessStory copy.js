@@ -92,7 +92,7 @@ const SuccessStory = ({data}) => {
               </div>
           <div className='succes-story-list-left right-part'>
               <p>{Servicess?.[0]?.blog_short_description}</p>
-                <NavLink to={`${_url}/successstory-details/${Servicess?.[0]?.slug_name}`} ><img src={IMAGE.arrow} /></NavLink>
+                <NavLink to={`/successstory-details/${Servicess?.[0]?.slug_name}`} ><img src={IMAGE.arrow} /></NavLink>
                 
           </div>
   </div>
@@ -131,7 +131,7 @@ const SuccessStory = ({data}) => {
           <div className='succes-story-list-left right-part'>
           
           <p>{Servicess?.[1]?.blog_short_description}</p>
-          <NavLink to={`${_url}/successstory-details/${Servicess?.[1]?.slug_name}`} ><img src={IMAGE.arrow} /></NavLink>
+          <NavLink to={`/successstory-details/${Servicess?.[1]?.slug_name}`} ><img src={IMAGE.arrow} /></NavLink>
           </div>
   </div>
   <div className="list-success"  onClick={()=>setactive(Servicess?.[2])}>
@@ -158,7 +158,7 @@ const SuccessStory = ({data}) => {
                   </div>
                   <div className='succes-story-list-left right-part'>
                       <p>{item?.blog_short_description}</p>
-                       <NavLink to={`${_url}/successstory-details/${item?.slug_name}`} ><img src={IMAGE.arrow} /></NavLink>
+                       <NavLink to={`/successstory-details/${item?.slug_name}`} ><img src={IMAGE.arrow} /></NavLink>
                        
                   </div>
           </div>

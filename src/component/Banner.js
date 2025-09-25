@@ -74,7 +74,7 @@ const Banner = () => {
           <div className="slider-animate">
             <h3>{Slider[currentIndex]?.heading_text_1}</h3>
             <h1>{Slider[currentIndex]?.heading_text_2}</h1>
-            <NavLink to={`${_url}/services`}>SERVICES</NavLink>
+            <NavLink to={`/services`}>SERVICES</NavLink>
           </div>
         </div>
         <div className="big-circle">

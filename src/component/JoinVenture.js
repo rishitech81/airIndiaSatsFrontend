@@ -196,7 +196,7 @@ const JoinVenture = ({ data }) => {
               <h3>{data?.title}</h3>
               <p>{data?.description} </p>
 
-              <NavLink to={`${_url}/gallery`}>Know More</NavLink>
+              <NavLink to={`/gallery`}>Know More</NavLink>
             </div>
           </div>
           <div className="col-lg-3">

@@ -4,7 +4,7 @@ import { IMAGE } from "../utils/Theme";
 import logo from "../assets/images/logo.png";
 import { useDispatch, useSelector } from "react-redux";
 import { sidebarAction } from "../redux/SidebarSlice";
-import { _url } from "../utils/Constants";
+//import { _url } from "../utils/Constants";
 import { GetsiteInfo } from "../utils/ApiConnection";
 
 const Header = () => {
@@ -38,10 +38,12 @@ const Header = () => {
   const sidebarShow = useSelector((state) => state.SidebarSlice.isSidebarshow);
   var width = window.innerWidth < 768;
 
+  var _url = "/"
+
   return (
     <div className={isScrolled ? "header fixed" : "header"}>
       <div className="logo">
-        <NavLink to={`${_url}`}>
+        <NavLink to={`/`}>
           <img src={IMAGE.logo} alt="logo" />
         </NavLink>
       </div>
@@ -61,7 +63,7 @@ const Header = () => {
                   }}
                 >
                   <NavLink
-                    to={`${_url}/about-us`}
+                    to={`/about-us`}
                     className={({ isActive }) =>
                       isActive ? "active" : undefined
                     }
@@ -79,7 +81,7 @@ const Header = () => {
                   }}
                 >
                   <NavLink
-                    to={`${_url}/why-air-india`}
+                    to={`/why-air-india`}
                     className={({ isActive }) =>
                       isActive ? "active" : undefined
                     }
@@ -101,7 +103,7 @@ const Header = () => {
             }}
           >
             <NavLink
-              to={`${_url}/services`}
+              to={`/services`}
               className={({ isActive }) => (isActive ? "active" : undefined)}
             >
               Services
@@ -121,7 +123,7 @@ const Header = () => {
                   }}
                 >
                   <NavLink
-                    to={`${_url}/awards`}
+                    to={`/awards`}
                     className={({ isActive }) =>
                       isActive ? "active" : undefined
                     }
@@ -140,7 +142,7 @@ const Header = () => {
                   }}
                 >
                   <NavLink
-                    to={`${_url}/news`}
+                    to={`/news`}
                     className={({ isActive }) =>
                       isActive ? "active" : undefined
                     }
@@ -161,7 +163,7 @@ const Header = () => {
             }}
           >
             <NavLink
-              to={`${_url}/clientele`}
+              to={`/clientele`}
               className={({ isActive }) => (isActive ? "active" : undefined)}
             >
               Clientele
@@ -178,7 +180,7 @@ const Header = () => {
             }}
           >
             <NavLink
-              to={`${_url}/career`}
+              to={`/career`}
               className={({ isActive }) => (isActive ? "active" : undefined)}
             >
               Careers
@@ -198,7 +200,7 @@ const Header = () => {
                   }}
                 >
                   <NavLink
-                    to={`${_url}/tenders`}
+                    to={`/tenders`}
                     className={({ isActive }) =>
                       isActive ? "active" : undefined
                     }
@@ -216,7 +218,7 @@ const Header = () => {
                   }}
                 >
                   <NavLink
-                    to={`${_url}/gallery`}
+                    to={`/gallery`}
                     className={({ isActive }) =>
                       isActive ? "active" : undefined
                     }
@@ -234,7 +236,7 @@ const Header = () => {
                   }}
                 >
                   <NavLink
-                    to={`${_url}/success-story`}
+                    to={`/success-story`}
                     className={({ isActive }) =>
                       isActive ? "active" : undefined
                     }
@@ -244,7 +246,7 @@ const Header = () => {
                 </li>
                 <li onClick={() => dispatch(sidebarAction(false))}>
                   <NavLink
-                    to={`${_url}/faq`}
+                    to={`/faq`}
                     className={({ isActive }) =>
                       isActive ? "active" : undefined
                     }
@@ -262,7 +264,7 @@ const Header = () => {
                   }}
                 >
                   <NavLink
-                    to={`${_url}/credentials`}
+                    to={`/credentials`}
                     className={({ isActive }) =>
                       isActive ? "active" : undefined
                     }
@@ -280,7 +282,7 @@ const Header = () => {
                   }}
                 >
                   <NavLink
-                    to={`${_url}/privacy-policy`}
+                    to={`/privacy-policy`}
                     className={({ isActive }) =>
                       isActive ? "active" : undefined
                     }
@@ -301,7 +303,7 @@ const Header = () => {
                       }}
                     >
                       <NavLink
-                        to={`${_url}/cms-details/${menu?.page}`}
+                        to={`/cms-details/${menu?.page}`}
                         className={({ isActive }) =>
                           isActive ? "active" : undefined
                         }
@@ -324,7 +326,7 @@ const Header = () => {
             }}
           >
             <NavLink
-              to={`${_url}/contact-us`}
+              to={`/contact-us`}
               className={({ isActive }) => (isActive ? "active" : undefined)}
             >
               Contact

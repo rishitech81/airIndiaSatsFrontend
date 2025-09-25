@@ -107,7 +107,7 @@ const CurrierService = () => {
 
                                     </div>
                                     <div className='upper-case'>
-                                        <NavLink className="ThemeBtn " to={`${_url}/contact-us`}>Contact US</NavLink>
+                                        <NavLink className="ThemeBtn " to={`/contact-us`}>Contact US</NavLink>
                                     </div>
 
                                 </div>

@@ -103,7 +103,7 @@ const AwardAccreditation = () => {
                       </h6>
                       <div dangerouslySetInnerHTML={{__html:item?.award_description}} />
                      
-                      <NavLink className='doubleArwBtn' to={`${_url}/award-details/${item?.slug_name}`}>More Info  <img src={IMAGE.moreInfo_arrow} className='double-arrow' alt="" /></NavLink>
+                      <NavLink className='doubleArwBtn' to={`/award-details/${item?.slug_name}`}>More Info  <img src={IMAGE.moreInfo_arrow} className='double-arrow' alt="" /></NavLink>
                     
                   
                     </div>

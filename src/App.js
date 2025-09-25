@@ -45,55 +45,55 @@ function App() {
         <Header />
 
           <Routes>
-            <Route path={_url} element={<Index />} />
-            <Route path={`${_url}/about-us`} element={<AboutUs />} />
-            <Route path={`${_url}/services`} element={<ServiceList />} />
-            <Route path={`${_url}/faq`} element={<FaqPage />} />
-            <Route path={`${_url}/contact-us`} element={<ContactUs />} />
-            <Route path={`${_url}/clientele`} element={<Clientel />} />
-            <Route path={`${_url}/why-air-india`} element={<WhyAirIndia />} />
-            <Route path={`${_url}/career`} element={<Carrer />} />
-            <Route path={`${_url}/tenders`} element={<Tenders />} />
-            {/* <Route path={`${_url}/curriesService`} element={<CurrierService />} /> */}
-            <Route path={`${_url}/gallery`} element={<GalleryPage />} />
-            <Route path={`${_url}/awards`} element={<AwardAccreditation />} />
-            <Route path={`${_url}/news`} element={<NewsEvents />} />
-            <Route path={`${_url}/cms`} element={<Cms />} />
+            <Route path={"/"} element={<Index />} />
+            <Route path={`/about-us`} element={<AboutUs />} />
+            <Route path={`/services`} element={<ServiceList />} />
+            <Route path={`/faq`} element={<FaqPage />} />
+            <Route path={`/contact-us`} element={<ContactUs />} />
+            <Route path={`/clientele`} element={<Clientel />} />
+            <Route path={`/why-air-india`} element={<WhyAirIndia />} />
+            <Route path={`/career`} element={<Carrer />} />
+            <Route path={`/tenders`} element={<Tenders />} />
+            {/* <Route path={`/curriesService`} element={<CurrierService />} /> */}
+            <Route path={`/gallery`} element={<GalleryPage />} />
+            <Route path={`/awards`} element={<AwardAccreditation />} />
+            <Route path={`/news`} element={<NewsEvents />} />
+            <Route path={`/cms`} element={<Cms />} />
             <Route
-              path={`${_url}/privacy-policy`}
+              path={`/privacy-policy`}
               element={<PrivacyPolicy />}
             />
             <Route
-              path={`${_url}/terms-condions`}
+              path={`/terms-condions`}
               element={<TermsCondition />}
             />
-            <Route path={`${_url}/success-story`} element={<SuccessStory />} />
+            <Route path={`/success-story`} element={<SuccessStory />} />
             <Route
-              path={`${_url}/award-details/:id`}
+              path={`/award-details/:id`}
               element={<AwardDetails />}
             />
             <Route
-              path={`${_url}/event-details/:id`}
+              path={`/event-details/:id`}
               element={<EventDetails />}
             />
             <Route
-              path={`${_url}/carrer-details/:id`}
+              path={`/carrer-details/:id`}
               element={<CarrerDetails />}
             />
             <Route
-              path={`${_url}/successstory-details/:id`}
+              path={`/successstory-details/:id`}
               element={<SuccessstoryDetails />}
             />
             <Route
-              path={`${_url}/service-details/:id`}
+              path={`/service-details/:id`}
               element={<ServiceDetails />}
             />
             <Route
-              path={`${_url}/cms-details/:id`}
+              path={`/cms-details/:id`}
               element={<CurrierService />}
             />
              <Route
-              path={`${_url}/credentials`}
+              path={`/credentials`}
               element={<Credential />}
             />
             <Route path="*" element={<Index />} />

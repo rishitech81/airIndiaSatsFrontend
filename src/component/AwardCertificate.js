@@ -162,7 +162,7 @@ const AwardCertificate = ({ data }) => {
                         </div>
                         <div className="col-lg-3 col-2 certificate-icon">
                           <NavLink
-                            to={`${_url}/award-details/${item?.slug_name}`}
+                            to={`/award-details/${item?.slug_name}`}
                           >
                             <img src={IMAGE.arrow} />
                           </NavLink>

@@ -19,7 +19,7 @@ const EventCard = ({item}) => {
         <div className='eventCard-info'>
             <h3>{item?.news_title}</h3>
             <p>{item?.news_short_description}</p>
-            <NavLink className="ThemeBtn" to={`${_url}/event-details/${item?.slug_name}`}>Read article</NavLink>
+            <NavLink className="ThemeBtn" to={`/event-details/${item?.slug_name}`}>Read article</NavLink>
         
         </div>
     </div>

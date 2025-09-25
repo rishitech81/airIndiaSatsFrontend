@@ -1,4 +1,6 @@
-export const _url = process.env.REACT_APP_BASE; //'/dev'
+// export const _url = process.env.REACT_APP_BASE; //'/dev'
+
+export const _url = "./"; 
 
 export function getBrowserInfo() {
   const userAgent = navigator.userAgent;
