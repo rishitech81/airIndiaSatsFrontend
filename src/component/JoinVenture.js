@@ -102,10 +102,10 @@ const JoinVenture = ({ data }) => {
         scrollTrigger: {
           trigger: boxRefTxt.current,
           start: "top 15%",
-          end: "bottom 30%",
+          end: "bottom 50%",
           scrub: true,
 
-          //  markers:true,
+            markers:true,
           onEnter: () => boxRefTxt.current?.classList.add("active"),
           onLeave: () => boxRefTxt.current?.classList.remove("active"),
           onLeaveBack: () => boxRefTxt.current?.classList.remove("active"),
