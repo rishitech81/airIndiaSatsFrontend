@@ -105,7 +105,7 @@ const JoinVenture = ({ data }) => {
           end: "bottom 50%",
           scrub: true,
 
-            markers:true,
+            markers:false,
           onEnter: () => boxRefTxt.current?.classList.add("active"),
           onLeave: () => boxRefTxt.current?.classList.remove("active"),
           onLeaveBack: () => boxRefTxt.current?.classList.remove("active"),
